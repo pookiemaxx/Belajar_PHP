@@ -1,20 +1,20 @@
 <?php
-// auth.php
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Inisialisasi "Database Memori" jika belum ada
+
 if (!isset($_SESSION['users_db'])) {
     $_SESSION['users_db'] = [];
 }
 
-// Helper membaca data user
+
 function &get_users_db() {
     return $_SESSION['users_db'];
 }
 
-// Auto-Login via Cookie "Remember Me"
+
 if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
     $cookieParts = explode(':', $_COOKIE['remember_me']);
     
@@ -37,7 +37,7 @@ if (!isset($_SESSION['user_id']) && isset($_COOKIE['remember_me'])) {
     }
 }
 
-// Middleware Proteksi Halaman Internal
+
 function check_auth() {
     if (!isset($_SESSION['user_id'])) {
         header("Location: login.php");
